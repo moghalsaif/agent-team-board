@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent board</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Team</b><span>Agent board</span></div>
+  <div class="where" id="where"></div>
+  <div class="top-right">
+    <span class="live" id="live" title="Connection to the board"><i></i><span>Connecting</span></span>
+    <button class="btn ghost" id="refresh" type="button">Refresh</button>
+    <button class="btn primary" id="new" type="button">New agent</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="board" id="board" aria-label="Agents"></section>
+
+  <section class="prs" aria-labelledby="prs-h">
+    <div class="sec-head">
+      <h2 id="prs-h">Pull requests</h2>
+      <span class="muted small" id="prs-meta"></span>
+    </div>
+    <div id="prs"></div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-label="Agent detail" hidden></aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<dialog id="new-dialog" aria-labelledby="new-h">
+  <form id="new-form" method="dialog">
+    <h2 id="new-h">New agent</h2>
+    <p class="muted">Starts a Claude Code agent in its own folder, on a new branch cut from <code>origin/dev</code>. It is given the repository rules and told never to merge, push to dev or main, or deploy.</p>
+    <label><span>Task title</span>
+      <input name="title" required maxlength="120" autocomplete="off" placeholder="Fix the OTP retry limit">
+    </label>
+    <label><span>Brief</span>
+      <textarea name="brief" required rows="7" placeholder="What should it do, and what does done look like? Say whether it should only read, or change code."></textarea>
+    </label>
+    <label><span>Files or area <span class="opt">optional</span></span>
+      <input name="area" autocomplete="off" placeholder="backend/src/auth">
+    </label>
+    <div class="row2">
+      <label><span>Approvals</span>
+        <select name="mode">
+          <option value="default" selected>Ask me before commands and edits</option>
+          <option value="acceptEdits">Edit files freely, ask before commands</option>
+          <option value="plan">Plan only, change nothing</option>
+        </select>
+      </label>
+      <label><span>Model <span class="opt">optional</span></span>
+        <select name="model">
+          <option value="" selected>Your Claude Code default</option>
+          <option value="fable">Fable</option>
+          <option value="opus">Opus</option>
+          <option value="sonnet">Sonnet</option>
+          <option value="haiku">Haiku</option>
+        </select>
+      </label>
+    </div>
+    <p class="form-error" id="new-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button class="btn ghost" type="button" id="new-cancel">Cancel</button>
+      <button class="btn primary" type="submit" id="new-submit">Start agent</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

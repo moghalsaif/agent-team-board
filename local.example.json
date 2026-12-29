@@ -1,0 +1,5 @@
+{
+  "watchDirs": [],
+  "maxRunning": 3,
+  "plane": { "url": "http://localhost:8090", "workspace": "my-workspace", "project": "AGENT" }
+}
